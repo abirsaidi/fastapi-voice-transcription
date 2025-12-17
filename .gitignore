@@ -1,0 +1,23 @@
+# Environnements virtuels
+venv311/
+env/
+ENV/
+
+# Fichiers Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+
+# Fichiers temporaires
+uploads/
+outputs/
+temp_*
+*.tmp
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

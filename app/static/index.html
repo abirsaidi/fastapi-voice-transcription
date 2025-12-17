@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcription Vocale</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-microphone-alt"></i> Transcription Vocale</h1>
+        
+        <!-- Sélection de langue -->
+        <div class="section">
+            <label for="languageSelect"><i class="fas fa-language"></i> Langue de l'audio:</label>
+            <select id="languageSelect">
+                <option value="auto">Auto-détection (recommandé)</option>
+                <option value="fr">Français</option>
+                <option value="en">Anglais</option>
+                <option value="es">Espagnol</option>
+                <option value="de">Allemand</option>
+                <option value="it">Italien</option>
+                <option value="pt">Portugais</option>
+                <option value="ar">Arabe</option>
+                <option value="zh">Chinois</option>
+                <option value="ja">Japonais</option>
+                <option value="ru">Russe</option>
+                <option value="ko">Coréen</option>
+            </select>
+        </div>
+        
+        <!-- Toggle traduction -->
+        <div class="translation-toggle">
+            <div>
+                <i class="fas fa-exchange-alt"></i>
+                <strong>Traduire vers l'anglais</strong>
+                <div style="font-size: 0.9em; color: #666;">(Whisper traduit uniquement vers l'anglais)</div>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="translateCheckbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+        
+        <!-- Onglets -->
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showTab(0)"><i class="fas fa-file-upload"></i> Fichier</button>
+            <button class="tab-btn" onclick="showTab(1)"><i class="fas fa-microphone"></i> Microphone</button>
+        </div>
+        
+        <!-- Fichier -->
+        <div class="tab active" id="tab1">
+            <div class="section">
+                <h2><i class="fas fa-file-upload"></i> Transcrire un fichier</h2>
+                <input type="file" id="fileInput" accept=".mp3,.wav,.mp4,.avi,.m4a,.ogg,.flac">
+                <button onclick="transcribeFile()" id="fileBtn">Transcrire</button>
+            </div>
+        </div>
+        
+        <!-- Microphone -->
+        <div class="tab" id="tab2">
+            <div class="section">
+                <h2><i class="fas fa-microphone"></i> Enregistrer Microphone</h2>
+                
+                <div class="recording-status" id="recordingStatus">
+                    <h3><i class="fas fa-circle"></i> ENREGISTREMENT</h3>
+                    <div id="recordingTime">00:00</div>
+                    <p id="recordingMessage">Parlez clairement dans le micro...</p>
+                </div>
+                
+                <button id="startBtn" onclick="startRecording()"><i class="fas fa-play"></i> Démarrer</button>
+                <button id="stopBtn" onclick="stopRecording()" disabled><i class="fas fa-stop"></i> Arrêter</button>
+                
+                <div style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                    <i class="fas fa-lightbulb"></i> Conseil: Parlez clairement, proche du micro, dans un endroit calme
+                </div>
+            </div>
+        </div>
+        
+        <!-- Résultats -->
+        <div class="section">
+            <h2><i class="fas fa-file-alt"></i> Résultat</h2>
+            <div id="resultStatus"></div>
+            <div id="methodInfo" class="method-info" style="display: none;"></div>
+            <div id="result">La transcription apparaîtra ici...</div>
+            
+            <div class="result-actions">
+                <button onclick="copyText()"><i class="far fa-copy"></i> Copier</button>
+                <button onclick="saveTranscription()" class="save-button"><i class="fas fa-download"></i> Sauvegarder</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
