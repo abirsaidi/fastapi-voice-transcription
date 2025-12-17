@@ -1,3 +1,5 @@
+# fastapi-voice-transcription
+projet python 
 # Application de Transcription Vocale
 
 Application Python pour transcrire la parole à partir de fichiers audio/vidéo, URLs YouTube et microphone.
